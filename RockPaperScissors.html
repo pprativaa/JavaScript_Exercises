@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="MyProject.css">
+   <!-- <script src="MyProject.js"></script>   -->
+     <script>
+       var computerChoice, humanChoice;
+    function getComputerChoice(){
+            var choice1=Math.random();
+            console.log(choice1);
+         if(choice1>=0 && choice1<0.5){
+            computerChoice="ROCK"
+            console.log(computerChoice);
+         }
+            //console.log(computerChoice) this is still a number so need to compare it a
+        else if(choice1>=0.5 && choice1<0.75){
+            computerChoice="SCISSORS"
+            console.log(computerChoice);
+        }
+        else if (choice1>=0.75 && choice1<1){
+            computerChoice="PAPER"
+            console.log(computerChoice);
+        }
+    }
+    getComputerChoice(); 
+
+     function getHumanChoice(){
+        choice2=prompt("Rock, Scissors, Paper?");
+        humanChoice=choice2.toUpperCase()
+        console.log(humanChoice);
+    }
+    getHumanChoice();
+
+    var humanScore=0;
+    var computerScore=0;
+   
+
+    function playRound(humanChoice, computerChoice){
+        if (humanChoice.toUpperCase()=="SCISSORS" && computerChoice=="ROCK"){
+            console.log("You lose :( Rock beats scissors.")
+            computerScore=computerScore+1;
+             console.log("Computer wins: "+ computerScore )
+        }
+        else if(humanChoice.toUpperCase()=="SCISSORS" && computerChoice=="SCISSORS"){
+            console.log("It's tie!")
+    }
+        else if(humanChoice.toUpperCase()=="SCISSORS" && computerChoice=="PAPER"){
+            console.log("You win! Scissors cut paper.")
+            humanScore=humanScore+1;
+             console.log("Human wins: "+ humanScore)
+
+    }
+        else if(humanChoice.toUpperCase()=="ROCK" && computerChoice=="ROCK"){
+            console.log("It's tie!")
+    }
+        else if(humanChoice.toUpperCase()=="ROCK" && computerChoice=="SCISSORS"){
+            console.log("You win! Rock beats scissors.")
+            humanScore=humanScore+1;
+            console.log("Human wins: "+ humanScore)
+
+    }
+        else if(humanChoice.toUpperCase()=="ROCK" && computerChoice=="PAPER"){
+            console.log("You lose :( Paper covers rock")
+            computerScore=computerScore+1;
+            console.log("Computer wins: "+ computerScore)
+    }
+        else if(humanChoice.toUpperCase()=="PAPER" && computerChoice=="ROCK"){
+            console.log("You win! Paper covers rocks.")
+            humanScore=humanScore+1;
+            console.log("Human wins: "+ humanScore)
+
+    }
+         else if(humanChoice.toUpperCase()=="PAPER" && computerChoice=="SCISSORS"){
+            console.log("You lose :( Scissors cut paper.")
+            computerScore=computerScore+1;
+            console.log("Computer wins: "+ computerScore)
+    }
+         else if(humanChoice.toUpperCase()=="PAPER" && computerChoice=="PAPER"){
+            console.log("It's tie!")
+    }
+  }
+    playRound(humanChoice, computerChoice);
+
+  function playGame(n){
+    for (i=1; i<n; i++){
+          getComputerChoice(); 
+          getHumanChoice();
+          playRound(humanChoice, computerChoice);
+    }
+    displayfinalWinner();
+  }
+  
+  function displayfinalWinner(){
+    if(humanScore>computerScore){
+            console.log("\n**********End Result**************\n Human wins. Winning score = " + humanScore)
+          }
+          else if(computerScore>humanScore){
+            console.log("\n**********End Result**************\n Computer wins. Winning score =  " + computerScore)
+          }
+          else if(humanScore==computerScore)
+            console.log("\n**********End Result**************\n A FUCKING TIE!!")
+        }
+  
+
+  playGame(5);
+
+    </script>
+    <title>Document</title>
+ 
+</head>
+<body>
+    
+</body>
+</html>
